@@ -24,6 +24,9 @@ pnpm-debug.log*
 *.swp
 *~
 
+# Local raw source video directory (byte-identical masters live in public/assets/projects/anytime-still-here/)
+vid file/
+
 # Editor settings and OS junk
 .vscode/*
 !.vscode/extensions.json
@@ -31,3 +34,6 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+.vercel
+.env*
