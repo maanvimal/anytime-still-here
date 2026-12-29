@@ -1,0 +1,289 @@
+/* ==========================================================================
+   ANYTIME. STILL HERE. — Dual-Format Campaign Exhibition Stylesheet
+   Phase 08 — Midnight-Ryu Inspired Side-by-Side Layout
+   ========================================================================== */
+
+.campaign-exhibition {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.75rem, 3.2vw, 3rem);
+  transition: box-shadow var(--duration-base) var(--ease-cinematic);
+}
+
+.campaign-exhibition.is-highlighted .campaign-video--landscape .campaign-video__frame {
+  border-color: var(--color-border-accent);
+  box-shadow:
+    0 0 0 1px rgba(47, 212, 140, 0.2),
+    0 24px 72px rgba(4, 25, 18, 0.65);
+}
+
+.campaign-exhibition__col--landscape {
+  flex: 1.62;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.campaign-exhibition__col--portrait {
+  flex: 1;
+  min-width: 0;
+  max-width: 26.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Video Frame System */
+.campaign-video {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.campaign-video__frame {
+  position: relative;
+  width: 100%;
+  background-color: #030504;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.55);
+  transition:
+    border-color var(--duration-fast) var(--ease-cinematic),
+    box-shadow var(--duration-base) var(--ease-cinematic);
+}
+
+.campaign-video:hover .campaign-video__frame {
+  border-color: var(--color-border-accent);
+  box-shadow: 0 24px 64px rgba(4, 25, 18, 0.58);
+}
+
+.campaign-video--landscape .campaign-video__frame {
+  aspect-ratio: 16 / 9;
+}
+
+.campaign-video--portrait .campaign-video__frame {
+  aspect-ratio: 9 / 16;
+}
+
+.campaign-video__el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  object-fit: contain;
+  outline: none;
+}
+
+.campaign-video__el:focus-visible {
+  outline: 2px solid var(--color-accent-signal);
+  outline-offset: -2px;
+}
+
+/* Subtle emerald corner reticles */
+.campaign-video__reticle {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: rgba(102, 238, 179, 0.52);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.campaign-video__reticle--tl {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.campaign-video__reticle--tr {
+  top: 10px;
+  right: 10px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+
+.campaign-video__reticle--bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+
+.campaign-video__reticle--br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* Graceful load error fallback */
+.campaign-video__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--color-ivory-300);
+}
+
+.campaign-video__fallback-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-ivory-100);
+}
+
+.campaign-video__fallback-note {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-ivory-400);
+  word-break: break-all;
+}
+
+/* Video Metadata Caption */
+.campaign-video__meta {
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.campaign-video__meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.campaign-video__badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-accent-luminous);
+}
+
+.campaign-video__spec {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-ivory-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.campaign-video__title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--color-ivory-100);
+  line-height: 1.1;
+}
+
+.campaign-video__desc {
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--color-ivory-400);
+  max-width: 58ch;
+}
+
+/* Campaign Story Block (Beneath Landscape Film) */
+.campaign-story {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-hairline);
+  border-left: 2px solid var(--color-accent-signal);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.campaign-story__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-accent-luminous);
+}
+
+.campaign-story__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ivory-100);
+}
+
+.campaign-story__tagline {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-ivory-200);
+}
+
+.campaign-story__lead {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  line-height: 1.38;
+  color: var(--color-ivory-100);
+  max-width: 42ch;
+}
+
+.campaign-story__detail {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--color-ivory-300);
+  max-width: 58ch;
+}
+
+.campaign-story__footer {
+  margin-top: 0.35rem;
+  padding-top: 0.95rem;
+  border-top: 1px dashed var(--color-border-subtle);
+}
+
+.campaign-story__closing {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-accent-luminous);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — Stack Cleanly on Tablet / Mobile Preserving Aspect Ratios
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .campaign-exhibition {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-7);
+  }
+
+  .campaign-exhibition__col--portrait {
+    max-width: min(100%, 24rem);
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .campaign-video__meta-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .campaign-story {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .campaign-exhibition__col--portrait {
+    max-width: 100%;
+  }
+}
